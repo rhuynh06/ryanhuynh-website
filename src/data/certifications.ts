@@ -140,5 +140,14 @@ export const certifications: {
     status: "completed",
     link: "https://www.credly.com/badges/71480b49-308b-46fa-867f-6316376c3621/public_url",
     img: "/certificates/ibm/watsonx.png"
+  },
+  {
+    title: "IBM Internship Program Certificate",
+    issuer: "IBM",
+    date: "December 2026",
+    icon: "/certificates/icons/ibm.svg",
+    status: "completed",
+    link: "https://www.credly.com/badges/2514f269-0b56-4eed-a04d-a3631d161a26/public_url",
+    img: "/certificates/ibm/internship.png"
   }
 ];
