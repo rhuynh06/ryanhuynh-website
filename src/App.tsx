@@ -13,11 +13,11 @@ import { projects } from './data/projects';
 import { certifications } from './data/certifications';
 import { languages, frameworks, tools } from "./data/skills";
 import { StatsModal } from './components/StatsModal';
-import { LoadingScreen } from './components/LoadingScreen';
+// import { LoadingScreen } from './components/LoadingScreen';
 import SkillsModal from './components/SkillsModal';
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const [showStats, setShowStats] = useState(false);
   const [openProjectModalIndex, setOpenProjectModalIndex] = useState<number | null>(null);
   const [openCertificateModalIndex, setOpenCertificateModalIndex] = useState<number | null>(null);
@@ -61,11 +61,12 @@ function App() {
     const parsed = new Date(`${capitalizedMonth} 1, ${year}`);
     return isNaN(parsed.getTime()) ? new Date(0) : parsed;
   }
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setLoading(false), 900);
-    return () => clearTimeout(timeout);
-  }, []);
+  
+  // uncomment for loading screen
+  // useEffect(() => {
+  //   const timeout = setTimeout(() => setLoading(false), 900);
+  //   return () => clearTimeout(timeout);
+  // }, []);
 
   useEffect(() => {
     if (showStats) {
@@ -78,9 +79,10 @@ function App() {
     };
   }, [showStats]);
 
-  if (loading) {
-    return <LoadingScreen />;
-  }
+  // uncomment for loading screen
+  // if (loading) {
+  //   return <LoadingScreen />;
+  // }
 
   return (
   <div className="site-shell">
