@@ -18,15 +18,11 @@ export function ProjectCardModal({
     <Dialog.Portal>
       <Dialog.Overlay className="fixed z-40 inset-0 bg-black/50 backdrop-blur-sm" />
 
-      <Dialog.Content
-        className="fixed z-50 top-1/2 left-1/2 max-h-[90vh] w-[90vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-lg
-          bg-white p-6 shadow-lg
-          dark:bg-gray-900 dark:shadow-green-900"
-      >
-        <Dialog.Title className="px-6 text-2xl text-center font-bold text-gray-900 dark:text-green-400">
+      <Dialog.Content className="portfolio-dialog max-w-3xl">
+        <Dialog.Title className="dialog-heading">
           {name}
         </Dialog.Title>
-        <Dialog.Description className="text-lg text-center text-gray-700 dark:text-green-300 mb-4">
+        <Dialog.Description className="text-lg text-center text-[var(--muted)] mb-4">
           {role}{inProgress && " · In progress"}
         </Dialog.Description>
 
@@ -38,7 +34,7 @@ export function ProjectCardModal({
           />
         </div>
 
-        <p className="text-gray-800 dark:text-green-200 mb-6 whitespace-pre-line">
+        <p className="leading-relaxed mb-6 whitespace-pre-line">
           {desc}
         </p>
 
@@ -47,7 +43,7 @@ export function ProjectCardModal({
             href={websiteLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#266b68] px-4 py-2 text-white hover:bg-[#174845] transition"
+            className="dialog-action"
           >
             {websiteLink.includes("devpost.com") ? "Devpost" : "Live Site"} <FaExternalLinkAlt />
           </a>}
@@ -56,7 +52,7 @@ export function ProjectCardModal({
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-current px-4 py-2 text-[var(--teal)] hover:underline transition"
+            className="dialog-action secondary"
           >
             <FaGithub /> GitHub
           </a>}

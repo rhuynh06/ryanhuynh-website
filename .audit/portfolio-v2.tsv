@@ -1,0 +1,7 @@
+ts	phase	decision	why	evidence	result
+2026-12-15T20:52:16Z	frame	Keep tracked docs and stage SEO and project history separately	Pages settings require live verification before removing the current build	plans/portfolio-refresh-v2.md	implementation started
+2026-12-15T20:57:57Z	catalog	Sort by the earliest recorded root in Pacific time	Some original histories predate the current GitHub repositories	plans/project-dates.md	13 dated roots, three public API dates unavailable
+2026-12-15T20:57:57Z	projects	Open dialogs directly from experience and keep featured IDs separate from order	Filtering should not block either experience link or move cards	tests/projects.spec.ts	Both links passed with the Frontend filter active
+2026-12-15T20:57:57Z	tests	Pass featured IDs into the catalog function and load JSON with a Node import attribute in tests	Node rejected the unqualified JSON import in the initial expanded suite	src/lib/catalog.ts	22 checks passed in Chrome
+2026-12-15T20:57:57Z	publishing	Warn on blocked requests and fail on missing destinations	Devpost and LinkedIn block automated requests	scripts/check-links.mjs	Two 403s and one 999, no confirmed missing destinations
+2026-12-15T20:58:40Z	verify	Run Playwright against built docs in bundled Chromium	Exercise the same browser family as CI and verify the preview image and domain files	tests/portfolio.spec.ts	24 checks passed across desktop and mobile, live release pending

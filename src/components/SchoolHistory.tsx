@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 const notes = {
-  "middle school": "I tinkered with Roblox and worked through Codecademy lessons.",
+  "middle school": "I tinkered with Roblox Studios and worked through Codecademy lessons.",
   "high school": "I put what I learned in programming classes to work in small personal projects.",
   UCI: "I built web apps, competed in hackathons, studied reinforcement learning, and interned on IBM's Zowe Explorer team.",
 };

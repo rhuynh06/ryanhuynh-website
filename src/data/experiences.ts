@@ -32,7 +32,18 @@ export const experiences = [
       name: "Independent Developer Group",
       position: "Full-stack Web and AI Application Developer",
       dates: "June — Sept 2025",
-      desc: `Built full-stack web and AI applications using React, Node.js, and Python. Integrated AI models and real-time communication features for interactive user experiences.`,
+      highlights: [
+        {
+          title: "MNIST Digit Predictor",
+          projectId: "digit-predictor",
+          detail: "I wanted to take a neural network from training to deployment. I trained a model on MNIST, served it through Flask, and built a drawing canvas so anyone could try it with their own handwriting."
+        },
+        {
+          title: "YummiBook",
+          projectId: "yummibook",
+          detail: "Planning meals on a college budget meant figuring out what I could cook with the time and ingredients I had. My teammates and I built a recipe manager that filters by price, prep time, and dietary needs."
+        }
+      ],
       imageUrl: "/experiences/dev_group.png"
    },
   //  {

@@ -9,18 +9,18 @@ export function StatsModal({ onClose }: StatsModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-3xl shadow-2xl max-w-lg w-full p-8"
+        className="relative bg-[var(--surface)] border border-[var(--line)] backdrop-blur-md rounded-3xl shadow-2xl max-w-lg w-full p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close stats modal"
-          className="absolute top-4 right-4 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white text-3xl font-bold transition"
+          className="absolute top-4 right-4 text-[var(--muted)] hover:text-[var(--ink)] text-3xl font-bold transition"
         >
           &times;
         </button>
 
-        <h2 className="text-2xl font-semibold text-center mb-6 text-gray-900 dark:text-green-400">
+        <h2 className="text-2xl font-semibold text-center mb-6 text-[var(--teal)]">
           My Stats
         </h2>
 

@@ -21,6 +21,8 @@ interface Collaborator {
 }
 
 export interface ProjectCardProps {
+  id: string;
+  featured: boolean;
   name: string;
   role: string;
   desc: string;
@@ -34,6 +36,8 @@ export interface ProjectCardProps {
 }
 
 export function ProjectCard({
+  id,
+  featured,
   name,
   role,
   desc,
@@ -61,13 +65,16 @@ export function ProjectCard({
 
   return (
     <Dialog.Root>
-      <article className="project-card perspective" onClick={() => setFlipped(!flipped)}>
+      <article id={id} className="project-card perspective" onClick={() => setFlipped(!flipped)}>
         <div className={cn("relative h-full transition-transform duration-500 motion-reduce:transition-none transform-style-preserve-3d", flipped && "rotate-y-180")}>
           <div className="project-face backface-hidden" inert={flipped}>
             <Preview className="project-preview" aria-label={`Open ${name} details`}
               onClick={event => event.stopPropagation()}>
               <img src={imageUrl} loading="lazy" alt="" />
-              {inProgress && <span>In progress</span>}
+              <span className="project-badges">
+                {featured && <span className="badge-featured">Featured</span>}
+                {inProgress && <span className="badge-progress">In Progress</span>}
+              </span>
             </Preview>
             <h3>
               {websiteLink ? (

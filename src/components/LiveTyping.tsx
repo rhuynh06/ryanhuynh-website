@@ -12,6 +12,10 @@ export function LiveTyping({ phrases }: LiveTypingProps) {
 
   useEffect(() => {
     const currentPhrase = phrases[phraseIndex];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setText(phrases[0]);
+      return;
+    }
     let timeout: number;
 
     if (!deleting && charIndex <= currentPhrase.length) {
@@ -40,9 +44,9 @@ export function LiveTyping({ phrases }: LiveTypingProps) {
   }, [charIndex, deleting, phraseIndex, phrases]);
 
   return (
-    <span className="text-blue-600 dark:text-green-400">
+    <span className="text-[var(--teal)]">
       {text}
-      <span className="border-r-2 border-blue-600 dark:border-green-400 animate-blink ml-1"></span>
+      <span className="border-r-2 border-current animate-blink ml-1"></span>
     </span>
   );
 }
