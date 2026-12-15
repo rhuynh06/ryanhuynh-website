@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import { SchoolHistory } from './components/SchoolHistory';
 
 import ContactPanel from './components/ContactPanel';
 import { ExperienceCard } from './components/ExperienceCard';
@@ -19,17 +20,13 @@ import SkillsModal from './components/SkillsModal';
 function App() {
   // const [loading, setLoading] = useState(true);
   const [showStats, setShowStats] = useState(false);
-  const [openProjectModalIndex, setOpenProjectModalIndex] = useState<number | null>(null);
   const [openCertificateModalIndex, setOpenCertificateModalIndex] = useState<number | null>(null);
-  const [isSkillsModalOpen, setIsSkillsModalOpen] = useState(false);
 
   const introPhrases = [
-    "currently deepening my skills in PyTorch, SQLAlchemy, and PostgreSQL.",
-    "passionate about building tools that simplify and enhance daily life.",
-    "actively seeking internships and real-world learning opportunities.",
-    "driven by curiosity and a love for learning from others.",
-    "excited about using AI and full-stack dev to solve meaningful problems.",
-    "focused on gaining hands-on experience through building and shipping projects."
+    "learning PyTorch and Playwright.",
+    "building tools for AI agents.",
+    "exploring how search engines rank results.",
+    "working on housing for interns."
   ];
 
   const navLinks = [
@@ -93,9 +90,9 @@ function App() {
           <p className="eyebrow">Computer science · intelligent systems</p>
           <h1>Ryan Huynh</h1>
           <h2>
-            I am a programmer who is <LiveTyping phrases={introPhrases} />
+            I'm <LiveTyping phrases={introPhrases} />
           </h2>
-          <p className="hero-summary">I build thoughtful software at the intersection of AI, full-stack development, and everyday utility.</p>
+          <p className="hero-summary">I'm a computer science student at UC Irvine and a former software engineering intern at IBM.</p>
 
           <nav className="hero-nav" aria-label="Primary navigation">
             {navLinks.map(({ href, label }, index) => (
@@ -119,7 +116,10 @@ function App() {
               className="hero-portrait"
             />
           </button>
-          <span className="portrait-note">currently building<br />and learning in public</span>
+          <blockquote className="portrait-note">
+            “First make the change easy, then make the easy change.”
+            <footer>— Kent Beck</footer>
+          </blockquote>
         </div>
       </section>
 
@@ -134,38 +134,24 @@ function App() {
         </div>
         <div className="about-grid">
           <div className="about-copy">
-            <div className="prose-copy">
-              <p>
-                Hey, I'm a Computer Science undergraduate at <strong>UC Irvine</strong> specializing in Intelligent Systems. 
-                I'm currently diving deep into <strong>Express</strong>, <strong>PyTorch</strong>, <strong>Playwright</strong>, <strong>Scikit-Learn</strong>, 
-                while building AI-powered apps that aim to make everyday life just a bit easier.
-              </p>
-              <br />
-              <p>
-                I'm passionate about turning ideas into polished products blending creativity with practical problem-solving. 
-                I love exploring the intersection of AI and full-stack development, and often find myself experimenting with tools like <strong>React</strong> and <strong>Flask</strong>.
-              </p>
-              <br />
-              <p>
-                Outside of coding, I'm a former tri-athlete in water polo, wrestling, and swim, experiences that shaped my discipline and teamwork.
-                These days, I recharge by spending time with family, getting outdoors, and exploring new places whenever I can.
-              </p>
-              <br />
-              <p>
-                Whether it's through open source, internships, or side projects, I'm always seeking new ways to learn and grow. 
-                If you're building something cool or just want to chat tech, feel free to reach out!
-              </p>
-            </div>
+            <p>
+              Hey, I'm Ryan! I study computer science at <strong>UC Irvine</strong> with a specialization in Intelligent Systems. I graduate in June 2027.
+              <SchoolHistory />
+            </p>
+            <p>
+              Lately I've been building a search engine that explains its rankings, training agents to find diamonds in Minecraft, and writing a Minesweeper solver. I'm also working on a housing platform for interns.
+            </p>
+            <p>
+              I mostly work with TypeScript, Python, and React. I'm still learning PyTorch and Playwright and sharpening my data analysis skills with pandas.
+            </p>
+            <p>
+              I'm a former triathlete and also competed in water polo, wrestling, and swimming. These days, I recharge with family, time outdoors, and trips to new places.
+              If you're building something interesting or just want to talk tech, <a href="#contact">reach out!</a>
+            </p>
           </div>
 
           <div className="skills-panel">
-          <button
-            onClick={() => setIsSkillsModalOpen(true)}
-            className="panel-heading"
-          >
-            Skills & technologies <span>+</span>
-          </button>
-          <SkillsModal isOpen={isSkillsModalOpen} onClose={() => setIsSkillsModalOpen(false)} />
+            <SkillsModal />
             <div className="skill-group">
               <p>Languages</p>
               <div className="tag-list">
@@ -235,14 +221,8 @@ function App() {
           <h2>Projects</h2>
         </div>
         <div className="card-grid project-grid">
-          {projects.map((project, index) => (
-            <ProjectCard 
-              key={index}
-              {...project}
-              isModalOpen={openProjectModalIndex === index}
-              openModal={() => setOpenProjectModalIndex(index)}
-              closeModal={() => setOpenProjectModalIndex(null)}
-            />
+          {projects.map(project => (
+            <ProjectCard key={project.name} {...project} />
           ))}
         </div>
       </section>

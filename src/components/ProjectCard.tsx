@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { cn } from "../lib/utils";
 import { FaGithub } from "react-icons/fa";
 import { ProjectCardModal } from "./ProjectCardModal";
@@ -16,7 +17,7 @@ interface TechLogo {
 
 interface Collaborator {
   name: string;
-  affiliation: string;
+  affiliation?: string;
 }
 
 export interface ProjectCardProps {
@@ -25,13 +26,11 @@ export interface ProjectCardProps {
   desc: string;
   longDesc: string;
   techStack: TechLogo[];
-  websiteLink: string;
+  websiteLink?: string;
   imageUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
   collaborators?: Collaborator[];
-  isModalOpen: boolean;
-  openModal: () => void;
-  closeModal: () => void;
+  inProgress?: boolean;
 }
 
 export function ProjectCard({
@@ -44,12 +43,11 @@ export function ProjectCard({
   imageUrl,
   githubUrl,
   collaborators,
-  isModalOpen,
-  openModal,
-  closeModal,
+  inProgress,
 }: ProjectCardProps) {
   const [flipped, setFlipped] = useState(false);
 
+  const Preview = flipped ? "button" : Dialog.Trigger;
   const invertLogos = new Set([
     "Flask",
     "Express.js",
@@ -62,85 +60,30 @@ export function ProjectCard({
   ]);
 
   return (
-    <>
-      <div
-        onClick={() => setFlipped(!flipped)}
-        className="w-80 h-85 perspective cursor-pointer"
-      >
-        <div
-          className={cn(
-            "relative w-full h-full transition-transform duration-700 transform-style-preserve-3d",
-            flipped ? "rotate-y-180" : ""
-          )}
-        >
-          {/* Front */}
-          <div
-            className="absolute w-full h-full backface-hidden
-            bg-white dark:bg-gray-900
-            border border-blue-100 dark:border-green-600
-            rounded-2xl shadow-xl p-4 overflow-hidden
-            transition-colors duration-300"
-          >
-            <div className="flex items-center justify-center h-[60%] mb-2">
-              <img
-                src={imageUrl}
-                alt={name}
-                className="w-auto h-full object-cover rounded-xl shadow-md border-5 border-black/60 dark:border-1 dark:border-green-400"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openModal();
-                }}
-              />
-              <div
-                className="absolute bottom-[45%] left-1/2 transform -translate-x-1/2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openModal();
-                }}
-                role="button"
-                tabIndex={0}
-                aria-label="Open modal by swipe up or click"
-              >
-                <div
-                  className="w-20 h-1.5 bg-gray-300 rounded-full shadow-md dark:bg-gray-600 cursor-pointer"
-                  aria-hidden="true"
-                />
-              </div>
-            </div>
-
-            <h3
-              className="text-lg font-bold text-blue-700 dark:text-green-400 hover:underline truncate text-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <a href={websiteLink} target="_blank" rel="noopener noreferrer">
-                {name}
-              </a>
+    <Dialog.Root>
+      <article className="project-card perspective" onClick={() => setFlipped(!flipped)}>
+        <div className={cn("relative h-full transition-transform duration-500 motion-reduce:transition-none transform-style-preserve-3d", flipped && "rotate-y-180")}>
+          <div className="project-face backface-hidden" inert={flipped}>
+            <Preview className="project-preview" aria-label={`Open ${name} details`}
+              onClick={event => event.stopPropagation()}>
+              <img src={imageUrl} loading="lazy" alt="" />
+              {inProgress && <span>In progress</span>}
+            </Preview>
+            <h3>
+              {websiteLink ? (
+                <a href={websiteLink} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()}>
+                  {name} ↗
+                </a>
+              ) : name}
             </h3>
-
-            <h2 className="text-sm font-medium text-gray-700 dark:text-green-300 text-center">
-              {role}
-            </h2>
-
-            <div className="flex justify-center gap-3 mt-3 flex-wrap items-center">
-              {/* GitHub Icon */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white"
-                  >
-                    <FaGithub size={18} />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent side="top" align="center">
-                  Repo
-                </TooltipContent>
-              </Tooltip>
-
-              {/* Tech Logos */}
+            <p className="text-sm">{role}</p>
+            <div className="flex justify-center gap-2 mt-3 flex-wrap items-center">
+              {githubUrl && (
+                <a href={githubUrl} aria-label={`${name} on GitHub`} target="_blank" rel="noopener noreferrer"
+                  onClick={event => event.stopPropagation()}>
+                  <FaGithub size={20} />
+                </a>
+              )}
               {techStack.map((logo, i) => (
                 <Tooltip key={i}>
                   <TooltipTrigger asChild>
@@ -163,8 +106,7 @@ export function ProjectCard({
             </div>
           </div>
 
-          {/* Back */}
-          <div
+          <div inert={!flipped}
             className="flip-card-back absolute w-full h-full backface-hidden rotate-y-180"
           >
             <span className="flip-card-label">Project overview</span>
@@ -191,22 +133,19 @@ export function ProjectCard({
               </div>
             )}
 
-            <span className="flip-card-hint">Select the image for full details</span>
+            {flipped && (
+              <Dialog.Trigger className="cursor-pointer underline" onClick={event => event.stopPropagation()}>
+                Full details
+              </Dialog.Trigger>
+            )}
           </div>
         </div>
-      </div>
-
-      {/* Modal */}
-      <ProjectCardModal
-        isOpen={isModalOpen}
-        onClose={closeModal}
-        name={name}
-        role={role}
-        desc={longDesc}
-        imageUrl={imageUrl}
-        websiteLink={websiteLink}
-        githubUrl={githubUrl}
-      />
-    </>
+        <button className="project-flip" aria-pressed={flipped} aria-label={`Toggle ${name} overview`}>
+          {flipped ? "Back to preview" : "Overview"}
+        </button>
+      </article>
+      <ProjectCardModal name={name} role={role} inProgress={inProgress} desc={longDesc}
+        imageUrl={imageUrl} websiteLink={websiteLink} githubUrl={githubUrl} />
+    </Dialog.Root>
   );
 }

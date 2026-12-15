@@ -31,7 +31,6 @@ export const frameworks: { name: string; level: Level }[] = [
   { name: "Django", level: "gray" },
   { name: "PyTorch", level: "gray" },
   { name: "TensorFlow", level: "gray" },
-  { name: "Scikit-Learn", level: "gray" }
 ];
 
 export const tools: { name: string; level: Level }[] = [
@@ -51,7 +50,6 @@ export const tools: { name: string; level: Level }[] = [
   { name: "Bedrock", level: "yellow" },
   { name: "Postgres", level: "yellow" },
   { name: "Polly", level: "yellow" },
-  { name: "JDBC", level: "yellow" },
   { name: "Playwright", level: "gray" },
   { name: "Arduino", level: "gray" },
 ];
@@ -59,8 +57,7 @@ export const tools: { name: string; level: Level }[] = [
 export const other = [
   { name: "Roblox" },
   { name: "Volleyball" },
-  { name: "Soccer" },
-  { name: "Swim" },
+  { name: "Pickleball" },
 ];
 
 export const skillImages: Record<string, string> = {
@@ -93,6 +90,9 @@ export const skillImages: Record<string, string> = {
   "TensorFlow": "/tech/tensorflow.svg",
 
   // Tools & Services
+  "MCP": "/tech/mcp.svg",
+  "Zowe Explorer": "/tech/zowe.svg",
+  "Apache Tomcat": "/tech/tomcat.svg",
   "GitHub": "/tech/github.svg",
   "MySQL": "/tech/mysql.svg",
   "VSCode": "/tech/vscode.svg",
@@ -117,6 +117,5 @@ export const skillImages: Record<string, string> = {
   // Other
   "Roblox": "/tech/roblox.png",
   "Volleyball": "/tech/volleyball.png",
-  "Soccer": "/tech/soccer.png",
-  "Swim": "/tech/swim.png"
+  "Pickleball": "/tech/pickleball.svg"
 };

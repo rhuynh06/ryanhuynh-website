@@ -1,53 +1,64 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { languages, frameworks, tools, other, skillImages } from "../data/skills";
 
-interface SkillsModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+const allSkills = [...languages, ...frameworks, ...tools, ...other];
+const pacificDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+});
+
+function currentLevel() {
+  const [month, day, year] = pacificDate.format(new Date()).split("/").map(Number);
+  const beforeBirthday = month < 4 || (month === 4 && day < 7);
+  return 20 + year - 2026 - Number(beforeBirthday);
 }
 
-export default function SkillsModal({ isOpen, onClose }: SkillsModalProps) {
-  // Combine skills for display (you could group by category if desired)
-  const allSkills = [...languages, ...frameworks, ...tools, ...other];
+function PlayerLevel() {
+  const [level, setLevel] = useState(currentLevel);
+  useEffect(() => {
+    let timer: number;
+    function refresh() {
+      setLevel(currentLevel());
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, 3600000 - Date.now() % 3600000);
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  return <span className="player-level">LEVEL {level}</span>;
+}
 
+export default function SkillsModal() {
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root>
+      <Dialog.Trigger className="panel-heading">
+        Skills & technologies <span>+</span>
+      </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/50 backdrop-blur-sm" />
-
-        <Dialog.Content
-          className="fixed top-1/2 left-1/2 w-[1152px] h-[768px] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover rounded-lg shadow-lg overflow-hidden"
-          style={{ backgroundImage: "url('/tech/main.png')" }}
-        >
-          {/* Scrollable Skills Panel */}
-          <div
-            className="absolute top-[120px] right-[105px] w-[480px] h-[580px] overflow-y-auto p-4 text-black"
-            style={{ fontFamily: '"Press Start 2P", cursive', scrollbarWidth: 'none' }}
-          >
-            <ul className="grid grid-cols-3 gap-6 px-0 mx-0">
-              {allSkills.map((skill) => {
-                const imgSrc = skillImages[skill.name] || "/tech/default.svg";
-                return (
-                  <li key={skill.name} className="flex flex-col items-center text-center">
-                    <img
-                      src={imgSrc}
-                      alt={skill.name}
-                      className="w-12 h-12 mb-2 object-contain"
-                    />
-                    <span className="text-sm">{skill.name}</span>
-                  </li>
-                );
-              })}
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" />
+        <Dialog.Content className="skills-dialog" aria-describedby={undefined}>
+          <Dialog.Title className="sr-only">Skills & technologies</Dialog.Title>
+          <img src="/fav/04-pixel-avatar.png" alt="" className="player-avatar" />
+          <PlayerLevel />
+          <div className="skills-scroll" tabIndex={0} role="region" aria-label="Skills list">
+            <ul>
+              {allSkills.map(({ name }) => (
+                <li key={name}>
+                  <img src={skillImages[name]} alt="" />
+                  {name}
+                </li>
+              ))}
             </ul>
           </div>
-          {/* Close Button */}
-          <Dialog.Close
-            className="absolute top-3 right-3 p-1 cursor-pointer"
-            aria-label="Close"
-          >
-            <X />
-          </Dialog.Close>
+          <Dialog.Close className="skills-close" aria-label="Close"><X /></Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

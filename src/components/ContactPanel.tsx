@@ -43,7 +43,7 @@ export default function ContactPanel() {
   }, []);
 
   return (
-    <aside className="contact-panel" aria-label="Contact and social links">
+    <aside id="contact" className="contact-panel" aria-label="Contact and social links">
       <span className="contact-label">Elsewhere</span>
       <div className="contact-links">
       <a
