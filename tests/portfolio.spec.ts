@@ -181,3 +181,20 @@ test("production metadata, crawl files and social image agree on the domain", as
     return [image.naturalWidth, image.naturalHeight];
   })).toEqual([1200, 630]);
 });
+
+test("experience logos and names open the organization websites", async ({ page, context }) => {
+  for (const [name, url] of [
+    ["IBM", "https://www.ibm.com/us-en"],
+    ["KNT Foundation", "https://www.knt-foundation.org/"],
+  ]) {
+    await context.route(url, route => route.fulfill({ body: "OK" }));
+    const row = page.locator(".experience-row").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    for (const target of [row.locator("img"), row.locator("h3 a")]) {
+      const opened = page.waitForEvent("popup");
+      await target.click();
+      const popup = await opened;
+      await expect(popup).toHaveURL(url);
+      await popup.close();
+    }
+  }
+});

@@ -1,6 +1,7 @@
 export const experiences = [
    {
       name: "IBM",
+      website: "https://www.ibm.com/us-en",
       position: "Software Engineering Intern · Zowe Explorer",
       dates: "June – Sept 2026",
       highlights: [
@@ -55,6 +56,7 @@ export const experiences = [
   //  },
    {
       name: "KNT Foundation",
+      website: "https://www.knt-foundation.org/",
       position: "Organizing Committee & Volunteer",
       dates: "May 2019 — Present",
       desc: `Helped plan and execute large-scale cultural and spiritual events with 1,000+ attendees. Coordinated logistics and collaborated with teams to ensure smooth execution.`,

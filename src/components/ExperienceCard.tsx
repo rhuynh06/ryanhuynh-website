@@ -3,12 +3,15 @@ import { projects } from "../data/projects";
 import { ProjectCardModal } from "./ProjectCardModal";
 import type { experiences } from "../data/experiences";
 
-export function ExperienceCard({ name, position, dates, imageUrl, desc, highlights }: typeof experiences[number]) {
+export function ExperienceCard({ name, website, position, dates, imageUrl, desc, highlights }: typeof experiences[number]) {
+  const logo = <img src={imageUrl} alt="" loading="lazy" />;
+  const link = website && { href: website, target: "_blank", rel: "noreferrer" };
+
   return (
     <article className="experience-row">
-      <img src={imageUrl} alt="" loading="lazy" />
+      {link ? <a {...link} className="self-start" aria-label={name}>{logo}</a> : logo}
       <div>
-        <h3>{name}</h3>
+        <h3>{link ? <a {...link}>{name}</a> : name}</h3>
         <p className="experience-role">{position}</p>
         <p className="text-sm">{dates}</p>
       </div>
