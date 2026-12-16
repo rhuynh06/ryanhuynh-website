@@ -248,6 +248,7 @@ export const projects = [
     inProgress: true,
     desc: "Explore short-term housing near an internship on an interactive map.",
     longDesc: "I'm working on a platform that helps interns find short-term housing. The map lets you explore listings by area. We're building it with Next.js, FastAPI, and PostgreSQL with PostGIS, with a verified intern community planned.",
+    websiteLink: "https://intern-housing-web-e7g3.onrender.com/",
     imageUrl: "/projects/intern-housing.webp",
     techStack: [
       { name: "Next.js", url: "/tech/nextjs.svg" },
